@@ -1498,11 +1498,35 @@
       .ex-screening .ex-stage .ex-photo{transform:none}
       .ex-dock .sp-index,.ex-dock .ex-dock-toggle,body.amada-screening :is(.amada-site-header,.amada-site-status){transition:none}
     }
+    /* Home scroll: retain the tint and motion without live blur. */
+    html.amada-home-route { scroll-behavior: auto; }
+    .amada-home-route .orb { display: none; }
+    .amada-home-route :is(.amada-nav-surface,.amada-site-status),
+    #page-home :is(.glass-panel,.glass-card) {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .amada-home-route .amada-nav-surface { background: rgba(255,255,255,.94); }
+    #page-home .reveal {
+      filter: none;
+      transform: translate3d(0,10px,0);
+      transition: opacity .32s ease-out, transform .32s ease-out;
+      will-change: auto;
+    }
+    #page-home .reveal:is(.active,:focus-within) { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      #page-home .reveal { opacity: 1; transform: none; transition: none; }
+      #page-home .hero-bg { transition: none; }
+      .amada-home-route .marquee-content { animation: none; }
+    }
 </style>
 </head>
 
 <body class="antialiased selection:bg-slate-200 selection:text-slate-900">
-  <script>if(/^#\/(experience|city|gallery)(?:\/|$)/.test(location.hash))document.body.classList.add("amada-screening");</script>
+  <script>
+    if(/^#\/(experience|city|gallery)(?:\/|$)/.test(location.hash))document.body.classList.add("amada-screening");
+    else if(!/^#\/(about|assets|pr-card)(?:\/|$)/.test(location.hash))document.documentElement.classList.add("amada-home-route");
+  </script>
 
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
@@ -1776,7 +1800,7 @@
 				          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
 				            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 				              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-				                <img src="amada-masterplan-estate-aerial-angle.jpeg" alt="Private golf putting" loading="lazy"
+				                <img decoding="async" src="amada-masterplan-estate-aerial-angle.jpeg" alt="Private golf putting" loading="lazy"
 				                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 				                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 				              </div>
@@ -1786,9 +1810,9 @@
 				              </div>
 				            </div>
 
-			            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 80ms">
+			            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 			              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-			                <img src="amada-modern-villas-street.jpeg" alt="Executive helipad" loading="lazy"
+			                <img decoding="async" src="amada-modern-villas-street.jpeg" alt="Executive helipad" loading="lazy"
 			                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 			                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 			              </div>
@@ -1798,9 +1822,9 @@
 			              </div>
 			            </div>
 
-			            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 160ms">
+			            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 			              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-			                <img src="amada-masterplan-estate-aerial.jpeg" alt="Aerial concept view of the Amada Residence masterplan" loading="lazy"
+			                <img decoding="async" src="amada-masterplan-estate-aerial.jpeg" alt="Aerial concept view of the Amada Residence masterplan" loading="lazy"
 			                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 			                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 			              </div>
@@ -1810,9 +1834,9 @@
 			              </div>
 			            </div>
 
-					            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 240ms">
+					            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 					              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-					                <img src="amada-estate-layout-map-labeled-streets.jpeg" alt="International academy" loading="lazy"
+					                <img decoding="async" src="amada-estate-layout-map-labeled-streets.jpeg" alt="International academy" loading="lazy"
 					                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 					                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 					              </div>
@@ -1822,9 +1846,9 @@
 					              </div>
 					            </div>
 
-					            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 320ms">
+					            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 					              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-					                <img src="amada-resort-lagoon-pool.jpeg" alt="Resort and spa" loading="lazy"
+					                <img decoding="async" src="amada-resort-lagoon-pool.jpeg" alt="Resort and spa" loading="lazy"
 					                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 					                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 					              </div>
@@ -1834,9 +1858,9 @@
 					              </div>
 					            </div>
 
-						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 400ms">
+						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 						              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-						                <img src="amada-luxury-villas-palm-lined-street.jpeg" alt="Concept view of an Amada Residence street lined with palms" loading="lazy"
+						                <img decoding="async" src="amada-luxury-villas-palm-lined-street.jpeg" alt="Concept view of an Amada Residence street lined with palms" loading="lazy"
 						                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 						                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 						              </div>
@@ -1846,9 +1870,9 @@
 						              </div>
 						            </div>
 
-						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 480ms">
+						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 						              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-						                <img src="Gemini_Generated_Image_gu927ggu927ggu92.jpeg" alt="Natural Fruits-Garden concept illustration" loading="lazy"
+						                <img decoding="async" src="Gemini_Generated_Image_gu927ggu927ggu92.jpeg" alt="Natural Fruits-Garden concept illustration" loading="lazy"
 						                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 						                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 						              </div>
@@ -1858,9 +1882,9 @@
 						              </div>
 						            </div>
 
-						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal" style="transition-delay: 560ms">
+						            <div class="rounded-3xl overflow-hidden bg-white shadow-sm border border-slate-100 hover:shadow-xl transition-all text-left group reveal">
 						              <div class="relative w-full h-28 bg-slate-100 overflow-hidden">
-						                <img src="Gemini_Generated_Image_do2n5fdo2n5fdo2n.jpeg" alt="" loading="lazy"
+						                <img decoding="async" src="Gemini_Generated_Image_do2n5fdo2n5fdo2n.jpeg" alt="" loading="lazy"
 						                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
 						                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-slate-900/15 to-transparent"></div>
 						              </div>
@@ -1895,7 +1919,7 @@
 				              <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_20%,rgba(2,132,199,.55),transparent_55%),radial-gradient(circle_at_80%_70%,rgba(34,197,94,.55),transparent_60%)]"></div>
 				              <div class="relative">
 				                <div class="timeline">
-					                  <div class="timeline-item reveal" data-reveal="replay" style="transition-delay: 0ms">
+					                  <div class="timeline-item reveal">
 					                    <span class="timeline-dot" aria-hidden="true"></span>
 					                    <div class="timeline-row">
 					                      <div class="timeline-slab glass-card rounded-3xl p-6">
@@ -1906,14 +1930,14 @@
 					                          </p>
 					                        </div>
 					                        <div class="timeline-media">
-					                          <img src="amada-estate-layout-map.jpeg" alt="Amada lifestyle boulevard" loading="lazy"/>
+					                          <img decoding="async" src="amada-estate-layout-map.jpeg" alt="Amada lifestyle boulevard" loading="lazy"/>
 					                          <div class="timeline-tag">Positioning</div>
 					                        </div>
 					                      </div>
 					                    </div>
 					                  </div>
 
-					                  <div class="timeline-item reveal" data-reveal="replay" style="transition-delay: 80ms">
+					                  <div class="timeline-item reveal">
 					                    <span class="timeline-dot" aria-hidden="true"></span>
 					                    <div class="timeline-row">
 					                      <div class="timeline-slab glass-card rounded-3xl p-6">
@@ -1924,14 +1948,14 @@
 					                          </p>
 					                        </div>
 					                        <div class="timeline-media">
-					                          <img src="amada-masterplan-estate-aerial-angle.jpeg" alt="Amada leisure and community" loading="lazy"/>
+					                          <img decoding="async" src="amada-masterplan-estate-aerial-angle.jpeg" alt="Amada leisure and community" loading="lazy"/>
 					                          <div class="timeline-tag">Neighbors</div>
 					                        </div>
 					                      </div>
 					                    </div>
 					                  </div>
 
-					                  <div class="timeline-item reveal" data-reveal="replay" style="transition-delay: 160ms">
+					                  <div class="timeline-item reveal">
 					                    <span class="timeline-dot" aria-hidden="true"></span>
 					                    <div class="timeline-row">
 					                      <div class="timeline-slab glass-card rounded-3xl p-6">
@@ -1942,7 +1966,7 @@
 					                          </p>
 					                        </div>
 					                        <div class="timeline-media">
-					                          <img src="amada-estate-layout-collage-2x.jpeg" alt="Amada estate layout preview" loading="lazy"/>
+					                          <img decoding="async" src="amada-estate-layout-collage-2x.jpeg" alt="Amada estate layout preview" loading="lazy"/>
 					                          <div class="timeline-tag">Systems</div>
 					                        </div>
 					                      </div>
@@ -1976,7 +2000,7 @@
 	          <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
 	            <button class="glass-card rounded-3xl overflow-hidden text-left" onclick="openGalleryById('ahoz3b')">
 	              <div class="h-60 bg-slate-100">
-	                <img src="amada-masterplan-estate-aerial.jpeg" alt="Amada Estate Aerial" class="w-full h-full object-cover"/>
+	                <img loading="lazy" decoding="async" src="amada-masterplan-estate-aerial.jpeg" alt="Amada Estate Aerial" class="w-full h-full object-cover"/>
 	              </div>
 	              <div class="p-5">
 	                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Masterplan</div>
@@ -1986,7 +2010,7 @@
 	            </button>
 	            <button class="glass-card rounded-3xl overflow-hidden text-left" onclick="openGalleryById('w65loy')">
 	              <div class="h-60 bg-slate-100">
-	                <img src="amada-resort-lagoon-street-view.jpeg" alt="Gated Entry" class="w-full h-full object-cover"/>
+	                <img loading="lazy" decoding="async" src="amada-resort-lagoon-street-view.jpeg" alt="Gated Entry" class="w-full h-full object-cover"/>
 	              </div>
 	              <div class="p-5">
 	                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Security</div>
@@ -1996,7 +2020,7 @@
 	            </button>
 	            <button class="glass-card rounded-3xl overflow-hidden text-left" onclick="openGalleryById('97v93a')">
 	              <div class="h-60 bg-slate-100">
-	                <img src="amada-masterplan-estate-aerial-angle.jpeg" alt="Leisure Lagoon" class="w-full h-full object-cover"/>
+	                <img loading="lazy" decoding="async" src="amada-masterplan-estate-aerial-angle.jpeg" alt="Leisure Lagoon" class="w-full h-full object-cover"/>
 	              </div>
 	              <div class="p-5">
 	                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Amenities</div>
@@ -2026,7 +2050,7 @@
 	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer"
 	                 data-territory-card="ny" role="button" tabindex="0" aria-label="Open New York Street details">
 	              <div class="relative h-64 rounded-[2rem] overflow-hidden">
-	                <img src="amada-resort-lagoon-aerial.jpeg"
+	                <img loading="lazy" decoding="async" src="amada-resort-lagoon-aerial.jpeg"
 	                     alt="New York" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
 	                <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
 	                  Only 2 Units Left
@@ -2051,10 +2075,10 @@
 	            </div>
 
 	            <!-- Dubai -->
-	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer" style="transition-delay: 100ms"
+	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer"
 	                 data-territory-card="dubai" role="button" tabindex="0" aria-label="Open Dubai Street details">
 	              <div class="relative h-64 rounded-[2rem] overflow-hidden">
-	                <img src="amada-modern-villas-street-palm-lined.jpeg"
+	                <img loading="lazy" decoding="async" src="amada-modern-villas-street-palm-lined.jpeg"
 	                     alt="Dubai" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
 	                <div class="absolute bottom-4 left-4 bg-slate-900 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Waitlist Only</div>
 	              </div>
@@ -2077,10 +2101,10 @@
 	            </div>
 
 	            <!-- London -->
-	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer" style="transition-delay: 200ms"
+	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer"
 	                 data-territory-card="london" role="button" tabindex="0" aria-label="Open London Street details">
 	              <div class="relative h-64 rounded-[2rem] overflow-hidden">
-	                <img src="amada-townhome-street-brick-close.jpeg"
+	                <img loading="lazy" decoding="async" src="amada-townhome-street-brick-close.jpeg"
 	                     alt="London" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
 	              </div>
 	              <div class="p-6 space-y-4">
@@ -2102,10 +2126,10 @@
 	            </div>
 
 	            <!-- Santorini -->
-	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer" style="transition-delay: 300ms"
+	            <div class="group glass-card rounded-[2.5rem] p-3 hover:bg-white transition-all duration-500 reveal cursor-pointer"
 	                 data-territory-card="canada" role="button" tabindex="0" aria-label="Open Santorini Street details">
 	              <div class="relative h-64 rounded-[2rem] overflow-hidden">
-	                <img src="amada-estate-entrance-gate-aerial.jpeg"
+	                <img loading="lazy" decoding="async" src="amada-estate-entrance-gate-aerial.jpeg"
 	                     alt="Aerial concept view of the Amada Residence entrance" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
 	              </div>
 	              <div class="p-6 space-y-4">
@@ -2128,10 +2152,10 @@
 
 	            <!-- Paris -->
 	            <div class="group glass-card rounded-[2.5rem] p-3 bg-gradient-to-br from-white to-green-50 border border-green-100 hover:shadow-green-100/50 transition-all duration-500 md:col-span-2 lg:col-span-2 reveal cursor-pointer"
-	                 style="transition-delay: 400ms"
+	                
 	                 data-territory-card="naija" role="button" tabindex="0" aria-label="Open Paris Street details">
 	              <div class="relative h-64 rounded-[2rem] overflow-hidden">
-	                <img src="amada-estate-layout-map.jpeg"
+	                <img loading="lazy" decoding="async" src="amada-estate-layout-map.jpeg"
 	                     alt="Paris" class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
 	                <div class="absolute top-4 right-4 bg-green-900 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-2">
 	                  <i data-lucide="crown" class="w-3 h-3"></i> Flagship Collection
@@ -3605,6 +3629,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
+          if (entry.target.closest('#page-home')) observer.unobserve(entry.target);
           return;
         }
         if (entry.target?.dataset?.reveal === 'replay') {
@@ -3910,6 +3935,7 @@
       setCurrent('boulevard');
     }
 
+    let syncHomeHero;
     function showPage(page, { scrollTop = true } = {}) {
       if (page !== 'pr-card') prxPreview?.clearDetails();
       if (page !== 'experience') document.querySelector('#page-experience video')?.pause();
@@ -3923,12 +3949,14 @@
       (document.querySelector(`.page[data-page="${page}"]`) || document.querySelector('.page[data-page="home"]'))?.classList.add('active');
 
       document.body.classList.toggle('amada-screening',page==='experience');
+      document.documentElement.classList.toggle('amada-home-route',page==='home');
       if(page==='experience')requestAnimationFrame(()=>requestAnimationFrame(()=>{
         if(document.body.classList.contains('amada-screening'))document.body.classList.add('ex-chrome-ready');
       }));
       else document.body.classList.remove('ex-chrome-ready');
       const destination=page==='experience'?experienceSlug():null;
       if (scrollTop&&!destination) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      syncHomeHero?.();
 
       lucide.createIcons();
 
@@ -4018,12 +4046,51 @@
     }
 
     function startHeroRotation(){
-      if(HERO_IMAGES.length === 0) return;
-      setHeroBackground(HERO_IMAGES[0]);
-      setInterval(() => {
-        heroIdx = (heroIdx + 1) % HERO_IMAGES.length;
-        setHeroBackground(HERO_IMAGES[heroIdx]);
-      }, 6500);
+      const home = document.getElementById('page-home');
+      const hero = home?.querySelector('.hero');
+      if (!hero || HERO_IMAGES.length < 2) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let inView = false, timer = 0, loading = false;
+      heroFlip = false; // The initial hero image is already on layer A.
+      const visible = () => inView && home.classList.contains('active') &&
+        !document.hidden && !reduced.matches;
+      const sync = () => {
+        if (!visible()) {
+          clearTimeout(timer);
+          timer = 0;
+        } else if (!timer && !loading) {
+          timer = setTimeout(advance, 6500);
+        }
+      };
+      async function advance(){
+        timer = 0;
+        if (!visible()) return;
+        const nextIndex = (heroIdx + 1) % HERO_IMAGES.length;
+        const src = HERO_IMAGES[nextIndex];
+        const image = new Image();
+        image.decoding = 'async';
+        loading = true;
+        try {
+          image.src = src;
+          await image.decode();
+          if (visible()) {
+            heroIdx = nextIndex;
+            setHeroBackground(src);
+          }
+        } catch {
+          // Keep the current frame if the next image cannot be decoded.
+        } finally {
+          loading = false;
+          sync();
+        }
+      }
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= .1;
+        sync();
+      }, {threshold: .1}).observe(hero);
+      document.addEventListener('visibilitychange', sync);
+      reduced.addEventListener('change', sync);
+      syncHomeHero = sync;
     }
 
     // ---------------------------
