@@ -1428,13 +1428,12 @@
     #page-experience .sp-group-head{margin:0;padding:clamp(2rem,6vw,5.25rem) max(clamp(1.25rem,6vw,6rem),calc((100vw - 1450px)/2));border-top:1px solid #8194b338;background:linear-gradient(120deg,#0b121f,#142236)}
     #page-experience .sp-group-head>p{color:#b6c6dd}
     #page-experience .sp-group-head .experience-kicker{color:#a4bfdf}
-    .ex-runway{position:relative;height:142vh;height:142svh;scroll-margin:0}
+    .ex-runway{position:relative;height:142vh;height:142svh;scroll-margin:0;overflow-anchor:none}
     .ex-screening .ex-stage{--ex-close:calc(1 - var(--ex-fade,0));position:sticky;top:0;isolation:isolate;box-sizing:border-box;width:100%;height:100vh;height:100svh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#080e19;color:#f5f7fb;scroll-margin-top:0}
     .ex-screening .ex-stage:focus-visible{outline-offset:-4px}
     .ex-screening .ex-stage::before,.ex-screening .ex-stage::after{display:none}
     .ex-backdrop,.ex-veil{position:absolute;inset:0;pointer-events:none}
     .ex-backdrop{z-index:-3;background:radial-gradient(ellipse at center,#23374f,#080e19 79%);overflow:hidden}
-    .ex-backdrop::before{content:"";position:absolute;inset:-22px;background-image:var(--ex-image,none);background-position:center;background-size:cover;filter:blur(20px) brightness(.48) saturate(.85)}
     .ex-veil{z-index:-1;opacity:var(--ex-close);background:linear-gradient(180deg,#080e19a8,transparent 26%),linear-gradient(0deg,#080e19 0%,#0a1325de 13%,#0a132538 55%,transparent 80%),linear-gradient(90deg,#080e19c4,transparent 79%)}
     .ex-screening .ex-stage .ex-photo,.ex-screening .ex-stage .spatial-drawing{position:absolute;z-index:-2;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;animation:none;transform:scale(calc(1 + var(--ex-cover,0) * var(--ex-close)));transform-origin:var(--sp-focus,center)}
     .ex-screening .ex-stage.is-portrait .ex-photo{transform:none}
@@ -1476,10 +1475,9 @@
       .ex-dock .ex-dock-toggle{opacity:0;pointer-events:none;min-height:33px}
       .ex-dock[data-peek="true"] .ex-dock-toggle,.ex-dock .ex-dock-toggle:focus-visible{opacity:1;pointer-events:auto}
     }
-    @media(prefers-reduced-motion:no-preference){
-      .ex-veil,.ex-screening :is(.experience-hero-content,.experience-hero-index,.sp-scene-copy,.sp-scene-no,.sp-open-image,.experience-film-copy){transition:opacity 144ms linear}
-      .ex-screening .ex-stage .ex-photo{transition:transform 144ms linear}
-    }
+    /* The reveal is driven by scroll progress, not a transition restarted on every frame. */
+    .ex-screening :is(.ex-veil,.ex-photo,.experience-hero-content,.experience-hero-index,.sp-scene-copy,.sp-scene-no,.sp-open-image,.experience-film-copy){transition:none}
+    body.amada-screening .orb{display:none}
     @media(max-width:650px){
       .ex-dock{width:calc(100% - 1.2rem)}
       .ex-screening .ex-stage :is(.experience-hero-content,.sp-scene-copy,.experience-film-copy){bottom:clamp(8.5rem,20vh,11rem)}
@@ -3728,7 +3726,8 @@
       const groups=byId('spGroups'), stops=byId('spStops'), scenes=byId('spScenes');
       const reduced=matchMedia('(prefers-reduced-motion: reduce)');
       const targetById=new Map(), stopLinks=new Map(), groupLinks=new Map();
-      let current='',intent=null,intentTimer=0,scheduled=false;
+      let current='',scheduled=false,geometryDirty=true,viewport=0,frames=[];
+      let pointer=null,openAtY=0,lastY=window.scrollY, dockRect=null;
       const two=i=>String(i).padStart(2,'0');
       const runways=[];
       const makeScreen=(stage,photo)=>{
@@ -3746,14 +3745,8 @@
              // Keep initial crop modest on tall displays. At full reveal every edge is visible.
              stage.style.setProperty('--ex-cover',Math.min(1.35,Math.max(ratio,1/ratio)-1).toFixed(3));
            };
-           const initPhoto=()=>{
-             fit();
-             if(photo.naturalWidth)backdrop.style.setProperty('--ex-image','url('+JSON.stringify(photo.currentSrc||photo.src)+')');
-           };
-           photo.addEventListener('load',initPhoto);initPhoto();
-           if('ResizeObserver' in window){
-             const observer=new ResizeObserver(fit);observer.observe(stage);
-           }else addEventListener('resize',fit,{passive:true});
+           photo.addEventListener('load',()=>{geometryDirty=true;onScroll();},{once:true});
+           stage.exFit=fit;
          }
          runways.push({runway,stage,id:stage.dataset.stop,fade:-1});
          return runway;
@@ -3763,18 +3756,16 @@
        const film=page.querySelector('.experience-film');
        const video=film.querySelector('video');
        const filmRunway=makeScreen(film);
-       film.querySelector('.ex-backdrop').style.setProperty('--ex-image','url("amada-masterplan-estate-aerial.jpeg")');
        video.addEventListener('play',()=>{film.dataset.playing='true';});
        video.addEventListener('pause',()=>{if(video.currentTime===0||video.ended)delete film.dataset.playing;});
        video.addEventListener('ended',()=>delete film.dataset.playing);
        const filmJump=byId('experienceFilmJump');
        filmJump.addEventListener('click',()=>{
-         filmRunway.scrollIntoView({block:'start',behavior:'instant'});
+         filmRunway.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
          film.focus({preventScroll:true});
        });
        const dock=page.querySelector('.ex-dock'), dockToggle=byId('experienceNavToggle'), backTop=byId('experienceBackToTop');
        const hoverPointer=matchMedia('(hover:hover) and (pointer:fine)');
-       let lastY=window.scrollY, openAtY=0;
        const syncDock=()=>dockToggle.setAttribute('aria-expanded',String(dock.dataset.open==='true'||dock.dataset.peek==='true'||Boolean(dock.querySelector('.sp-index :focus-visible'))));
        const setPeek=peek=>{
          if(dock.dataset.peek===String(peek))return;
@@ -3782,13 +3773,13 @@
        };
        const setDock=open=>{
          dock.dataset.open=String(open);
-         if(open)openAtY=window.scrollY;
+         if(open){openAtY=window.scrollY;alignCurrent();}
          syncDock();
        };
        const hideDock=()=>{setDock(false);setPeek(false);};
-       const refreshUI=()=>{hideDock();onScroll();};
+       const refreshUI=()=>{pointer=null;hideDock();remeasure();};
        backTop.addEventListener('click',()=>{
-         hideDock();clearTimeout(intentTimer);intent=null;
+         pointer=null;hideDock();
          if(location.hash!=='#/experience')history.pushState(null,'','#/experience');
          hero.querySelector('h1').focus({preventScroll:true});
          window.scrollTo({top:0,left:0,behavior:reduced.matches?'instant':'smooth'});
@@ -3804,10 +3795,10 @@
        });
        addEventListener('pointermove',e=>{
          if(!hoverPointer.matches||e.pointerType==='touch'||!page.classList.contains('active')||dock.dataset.outside==='true')return;
-         const r=dock.getBoundingClientRect();
-         setPeek(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-5&&e.clientY<=r.bottom+10);
+         pointer={x:e.clientX,y:e.clientY,scrollY:window.scrollY};
+         onScroll();
        },{passive:true});
-       document.addEventListener('pointerleave',()=>setPeek(false),{passive:true});
+       document.addEventListener('pointerleave',()=>{pointer=null;setPeek(false);},{passive:true});
        page.classList.add('ex-screening');
 
       const titleLink=(label,id)=>{
@@ -3872,56 +3863,88 @@
         scenes.append(box);
       });
       runways.push(runways.splice(1,1)[0]); // Film is the final screen, after the destinations.
+      const alignCurrent=()=>{
+        const link=stopLinks.get(current);
+        if(link)stops.scrollLeft=link.offsetLeft-(stops.clientWidth-link.offsetWidth)/2;
+      };
       const setCurrent=id=>{
         if(id===current)return;
         const stop=SPATIAL_DESTINATIONS.find(x=>x.id===id);
         if(!stop)return;
+        const prev=SPATIAL_DESTINATIONS.find(x=>x.id===current);
+        stopLinks.get(current)?.removeAttribute('aria-current');
+        if(prev?.group!==stop.group){
+          groupLinks.get(prev?.group)?.removeAttribute('aria-current');
+          groupLinks.get(stop.group)?.setAttribute('aria-current','location');
+        }
         current=id;
-        stopLinks.forEach((l,key)=>{if(key===id)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
-        groupLinks.forEach((l,key)=>{if(key===stop.group)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
-        const link=stopLinks.get(id), l=link.getBoundingClientRect(), s=stops.getBoundingClientRect();
-        if(l.left<s.left||l.right>s.right)stops.scrollTo({left:stops.scrollLeft+l.left-s.left-(s.width-l.width)/2,behavior:reduced.matches?'instant':'smooth'});
+        stopLinks.get(id)?.setAttribute('aria-current','location');
+        if(dock.dataset.open==='true'||dock.dataset.peek==='true')alignCurrent();
       };
       spatialNavigate=(id,focus=false)=>{
         const target=targetById.get(id);if(!target)return;
-        clearTimeout(intentTimer);intent=id;setCurrent(id);hideDock();
+        pointer=null;hideDock();
+        // A chosen destination is a direct link. Ordinary wheel/touch scroll is never redirected.
         target.runway.scrollIntoView({block:'start',behavior:'instant'});
         if(focus)target.scene.focus({preventScroll:true});
-        onScroll();intentTimer=setTimeout(()=>{intent=null;onScroll();},90);
+        onScroll();
       };
+      const remeasure=()=>{geometryDirty=true;onScroll();};
       const onScroll=()=>{
         if(scheduled||!page.classList.contains('active'))return;
         scheduled=true;
         requestAnimationFrame(()=>{
           scheduled=false;if(!page.classList.contains('active'))return;
-          const viewport=hero.clientHeight||innerHeight;
-          const frames=runways.map(item=>({item,rect:item.runway.getBoundingClientRect()}));
-          let active=SPATIAL_DESTINATIONS[0].id;
-          const y=window.scrollY, changed=Math.abs(y-lastY)>1;lastY=y;
+          const y=window.scrollY, changed=Math.abs(y-lastY)>.5;lastY=y;
+          if(geometryDirty){
+            geometryDirty=false;
+            viewport=hero.clientHeight||innerHeight;
+            frames=runways.map(item=>{
+              const r=item.runway.getBoundingClientRect();
+              return {item,start:r.top+y,end:r.bottom+y,distance:Math.max(1,r.height-viewport)};
+            });
+            dockRect=dock.dataset.outside==='true'?null:dock.getBoundingClientRect();
+            frames.forEach(({item})=>item.stage.exFit?.());
+          }
+          const filmFrame=frames.at(-1);
+          if(!filmFrame)return;
+          const afterFilm=filmFrame.end-y<=viewport*.47;
+          const outside=String(afterFilm);
+          if(dock.dataset.outside!==outside){
+            dock.dataset.outside=outside;
+            dockRect=null;
+          }
           if(changed){
-            setPeek(false);
+            if(pointer&&Math.abs(y-pointer.scrollY)>.5)pointer=null;
             if(dock.dataset.open==='true'&&Math.abs(y-openAtY)>45)setDock(false);
           }
-          for(const {item,rect} of frames){
-            if(rect.top<=viewport*.47&&item.id)active=item.id;
-            const distance=Math.max(1,rect.height-viewport);
-            const step=Math.max(0,Math.min(1,(-rect.top-distance*.025)/(distance*.73)));
+          if(pointer&&!afterFilm&&!dockRect)dockRect=dock.getBoundingClientRect();
+          const peek=Boolean(pointer&&dockRect&&!afterFilm&&pointer.x>=dockRect.left&&pointer.x<=dockRect.right&&pointer.y>=dockRect.top-5&&pointer.y<=dockRect.bottom+10);
+          if(peek&&dock.dataset.peek!=='true')alignCurrent();
+          setPeek(peek);
+          let active=SPATIAL_DESTINATIONS[0].id;
+          for(const {item,start,distance} of frames){
+            if(start-y<=viewport*.47&&item.id)active=item.id;
+            const step=Math.max(0,Math.min(1,(y-start-distance*.025)/(distance*.73)));
             const fade=reduced.matches?0:Math.round(step*step*(3-2*step)*1000)/1000;
-            if(item.fade!==fade){
-              item.fade=fade;item.stage.style.setProperty('--ex-fade',fade);
-              item.stage.classList.toggle('is-clear',fade>=.94);
-            }
+            if(item.fade===fade)continue;
+            item.fade=fade;
+            item.stage.style.setProperty('--ex-fade',fade);
+            item.stage.classList.toggle('is-clear',fade>=.94);
           }
-          const filmRect=frames.at(-1).rect, afterFilm=filmRect.bottom<=viewport*.47;
-          dock.dataset.outside=String(afterFilm);
-          backTop.hidden=y<viewport*.56;
-          backTop.dataset.film=String(filmRect.top<viewport*.5&&filmRect.bottom>viewport*.5);
-          if(!intent)setCurrent(active);
+          const hidden=y<viewport*.56;
+          if(backTop.hidden!==hidden)backTop.hidden=hidden;
+          const atFilm=String(filmFrame.start-y<viewport*.5&&filmFrame.end-y>viewport*.5);
+          if(backTop.dataset.film!==atFilm)backTop.dataset.film=atFilm;
+          if(!video.paused&&(filmFrame.end<y||filmFrame.start>y+viewport))video.pause();
+          setCurrent(active);
         });
       };
       addEventListener('scroll',onScroll,{passive:true});
-      addEventListener('resize',onScroll,{passive:true});
-      reduced.addEventListener?.('change',onScroll);
+      addEventListener('resize',remeasure,{passive:true});
+      reduced.addEventListener?.('change',remeasure);
+      if('ResizeObserver' in window)new ResizeObserver(remeasure).observe(page);
+      document.fonts?.ready.then(remeasure);
       page.addEventListener('experience:refresh',refreshUI);
       onScroll();
       byId('experienceStart').addEventListener('click',()=>{
