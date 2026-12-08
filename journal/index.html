@@ -21,8 +21,9 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script defer src="https://unpkg.com/lucide@latest"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/amada-guide.css">
-<script defer src="/amada-guide.js"></script>
+<style>#mobileMenu[hidden],#legal-modal[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="/amada-guide-shell-v2.css">
+<script defer src="/amada-guide-shell-v2.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://amadaresidence.com/#organization","name":"Amada Residence","url":"https://amadaresidence.com/","logo":{"@type":"ImageObject","url":"https://amadaresidence.com/amada-brandmark.png","width":192,"height":192}},{"@type":"WebSite","@id":"https://amadaresidence.com/#website","name":"Amada Residence","url":"https://amadaresidence.com/","inLanguage":"en-NG","publisher":{"@id":"https://amadaresidence.com/#organization"}},{"@type":"WebPage","@id":"https://amadaresidence.com/journal/#webpage","url":"https://amadaresidence.com/journal/","name":"Amada Residence Journal: Abuja Real Estate & Design | Amada Residence","description":"Read Amada Residence’s project notes on luxury real estate, Abuja architecture and how AI imagery can inform, but not verify, a property search.","inLanguage":"en-NG","isPartOf":{"@id":"https://amadaresidence.com/#website"},"breadcrumb":{"@id":"https://amadaresidence.com/journal/#breadcrumbs"},"primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://amadaresidence.com/amada-masterplan-estate-aerial-angle.jpeg"}},{"@type":"BreadcrumbList","@id":"https://amadaresidence.com/journal/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://amadaresidence.com/"},{"@type":"ListItem","position":2,"name":"Journal & Project Notes","item":"https://amadaresidence.com/journal/"}]},{"@type":"Article","@id":"https://amadaresidence.com/journal/#article","headline":"Notes from Amada","image":["https://amadaresidence.com/amada-masterplan-estate-aerial-angle.jpeg"],"description":"Read Amada Residence’s project notes on luxury real estate, Abuja architecture and how AI imagery can inform, but not verify, a property search.","author":{"@id":"https://amadaresidence.com/#organization"},"publisher":{"@id":"https://amadaresidence.com/#organization"},"mainEntityOfPage":{"@id":"https://amadaresidence.com/journal/#webpage"}}]}</script>
 </head><body class="amada-guide antialiased selection:bg-slate-200 selection:text-slate-900">
  <div id="guide-shell"><a href="#guide-content" class="guide-skip">Skip to content</a><div class="amada-site-status fixed top-0 left-0 w-full z-50 bg-slate-900 text-white text-xs py-2 glass-panel border-none !bg-slate-900/90 backdrop-blur-md">
@@ -131,7 +132,7 @@
 <h2 class="text-xs font-bold tracking-widest uppercase text-slate-900">The Amada Guide</h2><ul class="flex flex-wrap gap-x-6 gap-y-3 pt-3"><li><a href="/luxury-homes-abuja/">Homes &amp; Villas</a></li><li><a href="/luxury-living-abuja/">Life at Amada</a></li><li><a href="/architectural-streets/">The Five Streets</a></li><li><a href="/estate-embassy/">Estate Access</a></li><li><a href="/amada-tower/">Architecture</a></li><li><a href="/journal/">Journal &amp; Project Notes</a></li></ul>
 </nav>
 </footer></div>
- <div id="mobileMenu" hidden role="dialog" aria-modal="true" aria-label="Site menu" class="modal-overlay fixed inset-0 z-[60] flex items-start justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+ <div id="mobileMenu" hidden style="display:none!important" role="dialog" aria-modal="true" aria-label="Site menu" class="modal-overlay fixed inset-0 z-[60] flex items-start justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
     <div class="modal-content w-full max-w-md glass-panel rounded-3xl overflow-hidden shadow-2xl mt-24">
       <div class="p-6 flex items-center justify-between border-b border-slate-200/60">
         <div class="flex items-center gap-2">
@@ -162,7 +163,7 @@
       </div>
     </div>
   </div>
-<div id="legal-modal" hidden class="modal-overlay fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+<div id="legal-modal" hidden style="display:none!important" class="modal-overlay fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="modal-content w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl relative">
       <button onclick="closeLegal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/60 rounded-full flex items-center justify-center hover:bg-white transition-colors" aria-label="Close">
         <i data-lucide="x" class="w-5 h-5 text-slate-900"></i>

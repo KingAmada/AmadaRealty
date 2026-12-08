@@ -1,0 +1,45 @@
+:root{--glass-border:rgba(255,255,255,.42);--glass-shadow:0 10px 30px rgba(15,23,42,.06)}
+body.amada-guide{background:#f8fafc;color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65}
+.amada-guide :is(h1,h2,h3,h4,.serif,.font-serif){font-family:'Cormorant Garamond',Georgia,serif}
+.amada-guide .glass-panel{background:rgba(255,255,255,.68);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(16px)}
+.amada-guide .amada-nav-surface{background:rgba(255,255,255,.94);box-shadow:0 10px 24px #0f172a1c}
+.amada-guide .marquee-container{overflow:hidden;white-space:nowrap}
+.amada-guide .marquee-content{display:inline-block;animation:guide-scroll 28s linear infinite}
+@keyframes guide-scroll{to{transform:translateX(-50%)}}
+.amada-guide .amada-mobile-menu-label{display:none}
+.amada-guide .modal-overlay[hidden]{display:none!important}
+.amada-guide .modal-overlay{overflow-y:auto}
+.amada-guide #legal-modal .modal-content{max-height:calc(100dvh - 2rem);display:flex;flex-direction:column}
+.amada-guide #legal-modal .modal-content>div:last-child{min-height:0}
+.amada-guide #legalBody p{margin:.5rem 0 1.2rem}
+.amada-guide :focus-visible{outline:2px solid #64748b;outline-offset:4px}
+.guide-skip{position:fixed;top:6px;left:8px;z-index:100;background:#fff;color:#0f172a;padding:9px 16px;border-radius:999px;transform:translateY(-130%)}
+.guide-skip:focus{transform:none}
+.guide-hero{position:relative;isolation:isolate;min-height:clamp(490px,70svh,790px);display:grid;align-items:end;overflow:hidden;background:#0f172a;color:#fff}
+.guide-hero figure{position:absolute;z-index:-1;inset:0;margin:0}
+.guide-hero figure::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0f172af7 1%,#0f172a9c 46%,#0f172a10 100%),linear-gradient(90deg,#0f172a85,transparent 90%)}
+.guide-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.guide-hero figcaption{position:absolute;z-index:1;right:clamp(20px,4vw,48px);bottom:13px;font-size:.63rem;letter-spacing:.05em;color:#e2e8f0}
+.guide-width{width:min(100% - 48px,1120px);margin-inline:auto}
+.guide-hero .guide-width{padding:145px 0 56px}
+.guide-crumb{font-size:.72rem;color:#e2e8f0;margin-bottom:1rem}
+.guide-crumb a,.amada-guide footer nav a{text-underline-offset:4px}
+.guide-crumb a:hover,.amada-guide footer nav a:hover{text-decoration:underline}
+.guide-hero .eyebrow,.guide-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.guide-hero .eyebrow{color:#e2e8f0}
+.guide-hero h1{font-size:clamp(3.8rem,8.9vw,8.4rem);font-weight:400;line-height:.9;letter-spacing:-.05em;margin:.19em 0 .22em;max-width:15ch}
+.guide-hero .intro{font-size:clamp(.95rem,1.6vw,1.15rem);color:#f1f5f9;max-width:61ch;font-weight:400}
+.guide-reading{padding:clamp(42px,7vw,96px) 0}
+.guide-reading .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:clamp(45px,7vw,85px)}
+.guide-reading .sections section,.guide-reading .faq{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:clamp(22px,3.8vw,43px)}
+.guide-reading .sections section:last-child:nth-child(odd){grid-column:1/-1}
+.guide-reading h2{font-size:clamp(2rem,3.3vw,3.2rem);font-weight:500;line-height:1.03;margin-bottom:12px;letter-spacing:-.025em}
+.guide-reading h3{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.12;font-weight:600}
+.guide-reading p{color:#475569;max-width:70ch}
+.guide-reading .faq h3{border-top:1px solid #e2e8f0;padding-top:18px;margin-top:18px}
+.guide-reading .faq h3+p{margin-top:7px}
+.guide-reading .cta{display:inline-flex;align-items:center;gap:10px;color:#fff;background:#0f172a;padding:12px 21px;border-radius:999px;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:24px}
+.guide-reading .cta:hover{background:#1e293b}
+@media(max-width:940px){.guide-desktop-menu,.guide-desktop-cta{display:none!important}.amada-guide #mobileMenuBtn{display:flex!important}}
+@media(max-width:600px){.guide-width{width:calc(100% - 38px)}.guide-hero .guide-width{padding-bottom:49px}.guide-hero h1{font-size:clamp(3rem,11vw,4.8rem)}.guide-reading .sections{grid-template-columns:1fr}.amada-guide .amada-nav-surface{padding:10px 15px}.amada-guide .amada-nav-surface .serif{font-size:1.29rem}.amada-guide .amada-nav-surface #mobileMenuBtn{padding:.55rem}}
+@media(prefers-reduced-motion:reduce){.amada-guide .marquee-content{animation:none}}
