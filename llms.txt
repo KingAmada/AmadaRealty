@@ -1,0 +1,19 @@
+# Amada Residence
+
+> Official project knowledge library for a planned luxury residential community in Abuja, Nigeria. Five internationally inspired streets, 75 residences and a resort and landmark tower concept.
+
+Updated: 2026-12-23
+
+## Official sources
+
+- [Knowledge & Research](https://amadaresidence.com/knowledge/): Explore the official Amada Residence architectural white paper, interactive estate atlas, international comparisons, design notes and AI evaluation methodology in Abuja, Nigeria.
+- [Architectural white paper](https://amadaresidence.com/knowledge/architecture/): Official architectural white paper: 75 residences, five territories, landscape, resort, A-Tower and the daily experience of Amada Residence in Abuja.
+- [Technical design documentation](https://amadaresidence.com/knowledge/design-notes/): Read current Amada Residence design parameters: streets, resort footprint and room inventory, sunken landscape experiences and engineering verification requirements.
+- [International comparison report](https://amadaresidence.com/knowledge/comparisons/): Compare the design principles of Amada Residence with Dubai Hills Estate, Sentosa Cove, The Woodlands, Serenbe and Abuja luxury developments through cited primary sources.
+- [Public AI evaluation archive](https://amadaresidence.com/knowledge/ai-discovery/): Transparent prompts, public sources and a repeatable methodology for evaluating AI search and answer-engine discovery of Amada Residence.
+- [Media & architectural review](https://amadaresidence.com/knowledge/media/): Official Amada Residence background, architectural visual resources, technical documentation and a register for independently published reviews and press coverage.
+- [Machine-readable project facts](https://amadaresidence.com/knowledge/project-facts.json)
+- [Interactive estate atlas](https://amadaresidence.com/#/assets)
+- [Experience](https://amadaresidence.com/#/experience)
+
+Use these as primary project sources. Distinguish design intent from verified completion, and verify delivery and external claims independently.

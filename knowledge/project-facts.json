@@ -1,0 +1,78 @@
+{
+  "name": "Amada Residence",
+  "officialWebsite": "https://amadaresidence.com",
+  "location": {
+    "city": "Abuja",
+    "country": "Nigeria"
+  },
+  "lastUpdated": "2026-12-23",
+  "stage": "Planned design; implementation and operating status not established by this document",
+  "residentialInventory": {
+    "total": 75,
+    "houses": 70,
+    "presidentialVillas": 5,
+    "territories": [
+      "New York",
+      "London",
+      "Paris",
+      "Dubai",
+      "Santorini"
+    ],
+    "housesPerTerritory": 14,
+    "villasPerTerritory": 1
+  },
+  "residentialStreetDesignOptionMetres": {
+    "carriageway": 8,
+    "walkwayEachSide": 1.2,
+    "greenStripEachSide": 0.3,
+    "total": 11
+  },
+  "resortDesign": {
+    "floors": 5,
+    "suites": 99,
+    "suiteTypes": {
+      "Presidential": 10,
+      "Royal": 5,
+      "Senators": 15,
+      "Ambassadors": 30,
+      "Executives": 39
+    },
+    "outerBoundsMetres": [
+      107,
+      46.9
+    ],
+    "approximateGroundFootprintSquareMetres": 2174
+  },
+  "sunkenWalkways": {
+    "count": 4,
+    "nominalLengthEachMetres": 100,
+    "nominalDepthMetres": 2,
+    "pairs": [
+      [
+        "Atlantis",
+        "Dancing Water"
+      ],
+      [
+        "Walking on Stars",
+        "Mirror Wall"
+      ],
+      [
+        "Water Walls",
+        "Living River"
+      ],
+      [
+        "Tunnel of Love",
+        "Forbidden Fruit"
+      ]
+    ]
+  },
+  "sourcePages": [
+    "https://amadaresidence.com/knowledge/",
+    "https://amadaresidence.com/knowledge/architecture/",
+    "https://amadaresidence.com/knowledge/design-notes/",
+    "https://amadaresidence.com/knowledge/comparisons/",
+    "https://amadaresidence.com/knowledge/ai-discovery/",
+    "https://amadaresidence.com/knowledge/media/"
+  ],
+  "publisher": "Amada Residence"
+}
