@@ -1,29 +1,57 @@
-export async function onRequest(context) {
-  const unauthorized = () => new Response(
-    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amada Residence | Private Preview</title><style>html{color:#eee;background:#151719;font-family:Georgia,serif}body{min-height:95vh;margin:0;display:grid;place-items:center;text-align:center}main{padding:2rem;max-width:32rem}small{letter-spacing:.32em;text-transform:uppercase;color:#cabfb2}h1{font-size:clamp(2.25rem,7vw,4rem);font-weight:400;line-height:1.08}p{font:1rem/1.8 system-ui;color:#c2c2c2}</style><main><small>Amada Residence</small><h1>Not for everyone.<br>Perhaps, for you.</h1><p>Private access until our official launch.</p></main></html>',
-    { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Amada Residence Private Access", charset="UTF-8"', "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store, max-age=0", "X-Robots-Tag": "noindex, nofollow", "Vary": "Authorization" } }
-  );
-  // Missing or malformed configuration denies access, including static assets.
-  const expected = context.env.AMADA_PRELAUNCH_PASSWORD_SHA256;
-  if (typeof expected !== "string" || !/^[0-9a-f]{64}$/.test(expected)) return unauthorized();
-  const authorization = context.request.headers.get("Authorization") || "";
-  const match = /^Basic ([A-Za-z0-9+/]+={0,2})$/i.exec(authorization);
-  if (!match || match[1].length > 512) return unauthorized();
-  let credentials;
-  try { credentials = atob(match[1]); } catch { return unauthorized(); }
-  const colon = credentials.indexOf(":");
-  if (colon < 0 || credentials.slice(0, colon) !== "amada") return unauthorized();
-  const password = credentials.slice(colon + 1);
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password)));
-  const expectedBytes = new Uint8Array(expected.match(/../g).map(s => parseInt(s, 16)));
-  let mismatch = 0;
-  for (let i = 0; i < digest.length; i++) mismatch |= digest[i] ^ expectedBytes[i];
-  if (mismatch !== 0) return unauthorized();
-  // Keep authenticated content out of public/shared caches.
-  const upstream = await context.next();
-  const response = new Response(upstream.body, upstream);
-  response.headers.set("Cache-Control", "private, no-store, max-age=0");
-  response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  response.headers.append("Vary", "Authorization");
-  return response;
+const ACCESS_PATH="/__amada_access";
+const COOKIE_NAME="__Host-amada_preview";
+const SESSION_SECONDS=86400;
+const ENCODER=new TextEncoder();
+const BASE_HEADERS={"Cache-Control":"private, no-store, max-age=0","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","Vary":"Cookie"};
+const PAGE="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"theme-color\" content=\"#131619\"><title>Amada Residence | Private Access</title>\n<style>\n:root{color-scheme:dark;--ink:#101316;--cream:#f3efea;--muted:#a9a9a7;--gold:#c8b696}*{box-sizing:border-box}html{min-height:100%;background:var(--ink)}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--cream);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#242a2f 0%,#191d21 46%,#101316 82%)}body::before{content:\"\";position:fixed;inset:clamp(13px,2.6vw,38px);border:1px solid rgba(227,221,211,.12);pointer-events:none;z-index:-1}body::after{content:\"\";position:fixed;inset:0;background:linear-gradient(125deg,transparent 15%,rgba(255,255,255,.025) 49%,transparent 75%);pointer-events:none;z-index:-2}\n.brand{padding:clamp(35px,7vh,76px) 26px 0;text-align:center;letter-spacing:.28em;display:flex;flex-direction:column;align-items:center;gap:16px}.brand svg{width:49px;height:49px;color:var(--cream)}.brand-name{font:500 15px/1.2 Georgia,serif;letter-spacing:.32em;text-transform:uppercase}.brand-name span{opacity:.58}main{flex:1;display:grid;place-items:center;padding:22px 26px 24px}.gate{width:min(100%,960px);text-align:center}.eyebrow{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:clamp(14px,3vh,38px);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}.eyebrow::before,.eyebrow::after{content:\"\";width:30px;height:1px;background:currentColor;opacity:.46}.phrases{position:relative;display:grid;align-items:center;min-height:clamp(148px,26vh,286px);margin:0 auto}.phrase{grid-area:1/1;align-self:center;opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity 900ms ease,transform 900ms ease,visibility 900ms;line-height:1.04;letter-spacing:-.045em;font-family:\"Baskerville\",\"Times New Roman\",Georgia,serif;font-weight:400;font-size:clamp(3.2rem,7.3vw,7rem);margin:0}.phrase.active{opacity:1;transform:translateY(0);visibility:visible}.phrase span{display:block;color:#bcb8b0;font-style:italic}.phrase.long{font-size:clamp(2.55rem,5.6vw,5.75rem);line-height:1.13}\n.access{width:min(100%,380px);margin:clamp(12px,3vh,36px) auto 0}.access label{display:block;text-align:left;font-size:10px;letter-spacing:.21em;color:var(--muted);text-transform:uppercase;margin:0 0 10px 1px}.input-row{display:flex;align-items:center;position:relative;border-bottom:1px solid rgba(227,221,211,.39);transition:border-color .2s;gap:10px}.input-row:focus-within{border-color:var(--gold)}input{width:100%;min-width:0;padding:13px 0 15px;border:0;background:transparent;color:var(--cream);font:18px/1.5 system-ui,sans-serif;letter-spacing:.14em;outline:none;border-radius:0}input::placeholder{font-size:14px;letter-spacing:.045em;color:#929594;opacity:1}button{width:44px;height:44px;border:1px solid rgba(227,221,211,.40);background:transparent;display:grid;place-items:center;border-radius:50%;color:var(--cream);cursor:pointer;flex:none;margin-bottom:7px;transition:background .2s,color .2s,border-color .2s}button:hover,button:focus-visible{background:var(--cream);color:var(--ink);border-color:var(--cream);outline:0}button svg{width:18px;height:18px}.note{letter-spacing:.035em;font-size:12px;color:#a1a4a5;margin:17px 0 0;min-height:18px}.error{color:#f4c0ad}.progress{display:flex;gap:9px;justify-content:center;margin:clamp(20px,5vh,55px) 0 0}.progress span{width:17px;height:2px;background:rgba(227,221,211,.21);border-radius:2px;transition:background .6s,width .6s}.progress span.current{width:32px;background:var(--gold)}footer{padding:0 26px clamp(30px,6vh,60px);text-align:center;font-size:10px;color:#9b9c9a;letter-spacing:.25em;text-transform:uppercase}\n@media(max-width:540px){.brand{padding-top:44px;gap:12px}.brand svg{width:40px;height:40px}.brand-name{font-size:12px}.phrases{min-height:190px}.phrase{font-size:clamp(2.65rem,11vw,4.3rem)}.phrase.long{font-size:clamp(2.32rem,8.7vw,3.8rem)}.access{width:min(100%,310px)}.eyebrow{font-size:9px;gap:7px}.eyebrow::before,.eyebrow::after{width:18px}footer{padding-bottom:39px}}@media(prefers-reduced-motion:reduce){.phrase,.progress span{transition:none}.phrase{transform:none}}\n</style></head><body>\n<header class=\"brand\" aria-label=\"Amada Residence\"><svg viewBox=\"0 0 52 52\" fill=\"none\" aria-hidden=\"true\"><path d=\"M7 43 26 9l19 34M17 30h18M12 43h28\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"square\"/><path d=\"M26 5v3\" stroke=\"#c8b696\" stroke-width=\"1.25\"/></svg><div class=\"brand-name\">AMADA <span>RESIDENCE</span></div></header>\n<main><section class=\"gate\" aria-label=\"Private entrance\"><div class=\"eyebrow\">A private address</div>\n<div class=\"phrases\" aria-live=\"off\"><h1 class=\"phrase active\">Not For Everyone,<span>Perhaps for You.</span></h1><p class=\"phrase\" aria-hidden=\"true\">Beyond <span>Wealth</span></p><p class=\"phrase long\" aria-hidden=\"true\">You've earned the wealth.<span>Now experience the privilege.</span></p></div>\n<form class=\"access\" action=\"/__amada_access\" method=\"post\" id=\"access-form\"><input type=\"hidden\" name=\"return\" id=\"return\" value=\"__RETURN__\"><label for=\"password\">Private access</label><div class=\"input-row\"><input id=\"password\" type=\"password\" name=\"password\" placeholder=\"Enter your password\" autocomplete=\"current-password\" maxlength=\"256\" required aria-describedby=\"access-note\"><button type=\"submit\" aria-label=\"Enter Amada Residence\" title=\"Enter Amada Residence\"><svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M4 12h14m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div><p id=\"access-note\" class=\"note__ERROR_CLASS__\"__ERROR_ROLE__>__NOTE__</p></form>\n<div class=\"progress\" aria-hidden=\"true\"><span class=\"current\"></span><span></span><span></span></div></section></main><footer>Abuja &nbsp; · &nbsp; Nigeria</footer>\n<script>(function(){var phrases=Array.from(document.querySelectorAll(\".phrase\")),dots=Array.from(document.querySelectorAll(\".progress span\")),i=0;setInterval(function(){phrases[i].classList.remove(\"active\");phrases[i].setAttribute(\"aria-hidden\",\"true\");dots[i].classList.remove(\"current\");i=(i+1)%phrases.length;phrases[i].classList.add(\"active\");phrases[i].removeAttribute(\"aria-hidden\");dots[i].classList.add(\"current\");},6200);var target=document.getElementById(\"return\");if(location.pathname!==\"/__amada_access\"){target.value=location.pathname+location.search+location.hash;}})();</script></body></html>";
+const hex=bytes=>Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("");
+const bytes=s=>Uint8Array.from(s.match(/../g),n=>parseInt(n,16));
+const escapeHtml=s=>s.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function safeReturn(value,origin){
+  if(typeof value!=="string"||!value.startsWith("/")||value.startsWith("//")||value.includes("\\")||/[\x00-\x1f\x7f]/.test(value))return "/";
+  try{const u=new URL(value,origin);if(u.origin!==origin||u.pathname===ACCESS_PATH)return "/";return u.pathname+u.search+u.hash;}catch{return "/";}
+}
+function lockedPage(destination,status,error,method){
+ const body=PAGE.replace("__RETURN__",()=>escapeHtml(destination)).replace("__ERROR_CLASS__",error?" error":"").replace("__ERROR_ROLE__",error?' role="alert"':"").replace("__NOTE__",error?"Access not granted. Please check your password.":"Your invitation awaits.");
+ return new Response(method==="HEAD"?null:body,{status,headers:{...BASE_HEADERS,"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'","X-Content-Type-Options":"nosniff"}});
+}
+async function keyFor(secret){return crypto.subtle.importKey("raw",bytes(secret),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);}
+function cookieValue(req){return (req.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(COOKIE_NAME+"="))?.slice(COOKIE_NAME.length+1)||"";}
+async function sessionValid(req,secret,hostname){
+ const token=cookieValue(req),match=/^(\d{10})\.([a-f0-9]{32})\.([a-f0-9]{64})$/.exec(token);
+ if(!match)return false;const expires=Number(match[1]),now=Math.floor(Date.now()/1000);
+ if(expires<=now||expires>now+SESSION_SECONDS+30)return false;
+ const message="amada-private-v2|"+hostname+"|"+match[1]+"."+match[2];
+ return crypto.subtle.verify("HMAC",await keyFor(secret),bytes(match[3]),ENCODER.encode(message));
+}
+async function issueCookie(secret,hostname){
+ const expires=Math.floor(Date.now()/1000)+SESSION_SECONDS,nonce=hex(crypto.getRandomValues(new Uint8Array(16)));
+ const message="amada-private-v2|"+hostname+"|"+expires+"."+nonce;
+ const signature=hex(new Uint8Array(await crypto.subtle.sign("HMAC",await keyFor(secret),ENCODER.encode(message))));
+ return COOKIE_NAME+"="+expires+"."+nonce+"."+signature+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+SESSION_SECONDS;
+}
+async function passwordValid(password,secret){
+ if(typeof password!=="string"||!password||password.length>256)return false;
+ const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",ENCODER.encode(password))),expected=bytes(secret);let mismatch=0;
+ for(let i=0;i<digest.length;i++)mismatch|=digest[i]^expected[i];return mismatch===0;
+}
+export async function onRequest(context){
+ const req=context.request,url=new URL(req.url),secret=context.env.AMADA_PRELAUNCH_PASSWORD_SHA256,configured=typeof secret==="string"&&/^[a-f0-9]{64}$/.test(secret);
+ let destination=safeReturn(url.pathname+url.search,url.origin);
+ if(url.pathname===ACCESS_PATH&&req.method==="POST"){
+  if(!configured||Number(req.headers.get("Content-Length"))>4096||!(req.headers.get("Content-Type")||"").startsWith("application/x-www-form-urlencoded"))return lockedPage("/",401,true,req.method);
+  const origin=req.headers.get("Origin");if(origin&&origin!==url.origin)return lockedPage("/",403,true,req.method);
+  const body=await req.text();if(body.length>4096)return lockedPage("/",401,true,req.method);
+  const form=new URLSearchParams(body);destination=safeReturn(form.get("return"),url.origin);
+  if(!await passwordValid(form.get("password"),secret))return lockedPage(destination,401,true,req.method);
+  return new Response(null,{status:303,headers:{...BASE_HEADERS,Location:destination,"Set-Cookie":await issueCookie(secret,url.hostname)}});
+ }
+ const allowed=configured&&await sessionValid(req,secret,url.hostname);
+ if(!allowed){
+  if(req.method!=="GET"&&req.method!=="HEAD"||url.pathname.startsWith("/api/"))return new Response(req.method==="HEAD"?null:'{"error":"Private access required"}',{status:401,headers:{...BASE_HEADERS,"Content-Type":"application/json; charset=utf-8"}});
+  return lockedPage(destination,401,false,req.method);
+ }
+ if(url.pathname===ACCESS_PATH)return new Response(null,{status:303,headers:{...BASE_HEADERS,Location:"/"}});
+ const upstream=await context.next(),response=new Response(upstream.body,upstream);
+ response.headers.set("Cache-Control",BASE_HEADERS["Cache-Control"]);response.headers.set("X-Robots-Tag",BASE_HEADERS["X-Robots-Tag"]);response.headers.append("Vary","Cookie");return response;
 }
