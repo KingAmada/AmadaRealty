@@ -6,6 +6,8 @@ Updated: 2026-12-24
 
 ## Official sources
 
+- [Life at Amada: The art of living in a destination](https://amadaresidence.com/knowledge/life-stories/): Forty natural-language questions answered through vividly imagined living experiences, covering relocation, wealthy communities, health, longevity, happiness, architecture, culture, dining, privacy, families, education and luxury lifestyle. Narratives illustrate the current design intent.
+
 - [The Life Advantage](https://amadaresidence.com/knowledge/life-advantage/): 48 dimensions of comprehensive luxury living, health, happiness, architecture, social capital, privacy, hospitality, convenience and family life, with scientific sources and evidence requirements.
 - [Life Advantage evidence register](https://amadaresidence.com/knowledge/life-advantage/evidence.json): Versioned design descriptions, measures and evidence status for the 48 dimensions.
 

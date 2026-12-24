@@ -38,7 +38,7 @@ async function passwordValid(password,secret){
 
 // Public research is an explicit read-only allowlist. All other routes retain the password gate.
 const RESEARCH_HOSTS=new Set(["amadaresidence.com","www.amadaresidence.com"]);
-const RESEARCH_PAGES=new Set(["/knowledge/ai-discovery/","/knowledge/architecture/","/knowledge/comparisons/","/knowledge/design-notes/","/knowledge/","/knowledge/life-advantage/","/knowledge/media/"]);
+const RESEARCH_PAGES=new Set(["/knowledge/ai-discovery/","/knowledge/architecture/","/knowledge/comparisons/","/knowledge/design-notes/","/knowledge/","/knowledge/life-advantage/","/knowledge/life-stories/","/knowledge/media/"]);
 const RESEARCH_ASSETS={
   "/robots.txt": "text/plain",
   "/sitemap.xml": "xml",

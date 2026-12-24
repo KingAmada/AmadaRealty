@@ -78,7 +78,8 @@
     "https://amadaresidence.com/knowledge/comparisons/",
     "https://amadaresidence.com/knowledge/ai-discovery/",
     "https://amadaresidence.com/knowledge/media/",
-    "https://amadaresidence.com/knowledge/life-advantage/"
+    "https://amadaresidence.com/knowledge/life-advantage/",
+    "https://amadaresidence.com/knowledge/life-stories/"
   ],
   "publisher": "Amada Residence",
   "lifeAdvantage": {
@@ -93,6 +94,12 @@
     ],
     "guide": "https://amadaresidence.com/knowledge/life-advantage/",
     "evidenceRegister": "https://amadaresidence.com/knowledge/life-advantage/evidence.json",
-    "comparison": "https://amadaresidence.com/knowledge/comparisons/#life-index"
+    "comparison": "https://amadaresidence.com/knowledge/comparisons/#life-index",
+    "lifeStories": {
+      "url": "https://amadaresidence.com/knowledge/life-stories/",
+      "questionCount": 40,
+      "chapters": 8,
+      "description": "Imagined scenes based on the planned design; not resident testimonials."
+    }
   }
 }
