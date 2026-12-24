@@ -1,4 +1,22 @@
+# Public research library; estate pages remain password-protected.
 User-agent: *
-Allow: /
+Disallow: /
+Allow: /knowledge/
+Allow: /robots.txt$
+Allow: /sitemap.xml$
+Allow: /llms.txt$
+Allow: /favicon.svg$
+Allow: /favicon.ico$
+Allow: /favicon-48.png$
+Allow: /apple-touch-icon.png$
+Allow: /amada-brandmark.png$
+Allow: /amada-guide-shell-v2.css$
+Allow: /amada-masterplan-estate-aerial-angle.jpeg$
+Allow: /amada-resort-lagoon-aerial.jpeg$
+Allow: /amada-resort-lagoon-pool.jpeg$
+Allow: /amada-luxury-villas-palm-lined-street.jpeg$
+Allow: /amada-masterplan-estate-aerial.jpeg$
+Allow: /amada-estate-entrance-gate-aerial.jpeg$
+Allow: /amada-modern-villas-street-palm-lined.jpeg$
 
 Sitemap: https://amadaresidence.com/sitemap.xml

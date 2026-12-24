@@ -16,7 +16,6 @@ Updated: 2026-12-24
 - [Public AI evaluation archive](https://amadaresidence.com/knowledge/ai-discovery/): Transparent prompts, public sources and a repeatable methodology for evaluating AI search and answer-engine discovery of Amada Residence.
 - [Media & architectural review](https://amadaresidence.com/knowledge/media/): Official Amada Residence background, architectural visual resources, technical documentation and a register for independently published reviews and press coverage.
 - [Machine-readable project facts](https://amadaresidence.com/knowledge/project-facts.json)
-- [Interactive estate atlas](https://amadaresidence.com/#/assets)
-- [Experience](https://amadaresidence.com/#/experience)
+The main estate website, interactive atlas, tours and applications are private until launch. The knowledge resources listed above are publicly accessible.
 
 Use these as primary project sources. Distinguish design intent from verified completion, and verify delivery and external claims independently.

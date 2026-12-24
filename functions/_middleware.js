@@ -35,8 +35,64 @@ async function passwordValid(password,secret){
  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",ENCODER.encode(password))),expected=bytes(secret);let mismatch=0;
  for(let i=0;i<digest.length;i++)mismatch|=digest[i]^expected[i];return mismatch===0;
 }
+
+// Public research is an explicit read-only allowlist. All other routes retain the password gate.
+const RESEARCH_HOSTS=new Set(["amadaresidence.com","www.amadaresidence.com"]);
+const RESEARCH_PAGES=new Set(["/knowledge/ai-discovery/","/knowledge/architecture/","/knowledge/comparisons/","/knowledge/design-notes/","/knowledge/","/knowledge/life-advantage/","/knowledge/media/"]);
+const RESEARCH_ASSETS={
+  "/robots.txt": "text/plain",
+  "/sitemap.xml": "xml",
+  "/llms.txt": "text/plain",
+  "/knowledge/project-facts.json": "application/json",
+  "/knowledge/life-advantage/evidence.json": "application/json",
+  "/favicon.svg": "image/svg+xml",
+  "/favicon.ico": "image/",
+  "/favicon-48.png": "image/png",
+  "/apple-touch-icon.png": "image/png",
+  "/amada-brandmark.png": "image/png",
+  "/amada-guide-shell-v2.css": "text/css",
+  "/knowledge/research-shell.js": "javascript",
+  "/amada-masterplan-estate-aerial-angle.jpeg": "image/jpeg",
+  "/amada-resort-lagoon-aerial.jpeg": "image/jpeg",
+  "/amada-resort-lagoon-pool.jpeg": "image/jpeg",
+  "/amada-luxury-villas-palm-lined-street.jpeg": "image/jpeg",
+  "/amada-masterplan-estate-aerial.jpeg": "image/jpeg",
+  "/amada-estate-entrance-gate-aerial.jpeg": "image/jpeg",
+  "/amada-modern-villas-street-palm-lined.jpeg": "image/jpeg"
+};
+function researchPath(path){
+ if(RESEARCH_PAGES.has(path)||Object.hasOwn(RESEARCH_ASSETS,path))return path;
+ if(path.endsWith("/index.html")&&RESEARCH_PAGES.has(path.slice(0,-10)))return path.slice(0,-10);
+ if(!path.endsWith("/")&&RESEARCH_PAGES.has(path+"/"))return path+"/";
+ return null;
+}
+async function publicResearch(context,url,path){
+ const method=context.request.method;
+ if(path!==url.pathname)return new Response(null,{status:308,headers:{"Location":path,"Cache-Control":"public, max-age=300","X-Robots-Tag":"index, follow"}});
+ const upstream=await context.next();
+ if(upstream.status!==200&&upstream.status!==304)return new Response(null,{status:404,headers:BASE_HEADERS});
+ const type=(upstream.headers.get("Content-Type")||"").toLowerCase();
+ const headers=new Headers(upstream.headers);
+ headers.delete("Set-Cookie");headers.set("Cache-Control","public, max-age=300");headers.set("X-Robots-Tag","index, follow");headers.set("X-Content-Type-Options","nosniff");
+ if(upstream.status===304)return new Response(null,{status:304,headers});
+ const isPage=RESEARCH_PAGES.has(path);
+ if(isPage){
+  if(!type.includes("text/html"))return new Response(null,{status:404,headers:BASE_HEADERS});
+  // A missing route must never expose Pages' SPA fallback. HEAD returns no body.
+  const html=method==="HEAD"?null:await upstream.text();
+  if(html!==null&&(!html.includes('<main id="guide-content"')||!html.includes('<link rel="canonical" href="https://amadaresidence.com'+path+'">')))return new Response(null,{status:404,headers:BASE_HEADERS});
+  if(html!==null){headers.delete('Content-Length');headers.delete('Content-Encoding');}
+  return new Response(html,{status:200,headers});
+ }
+ const expected=RESEARCH_ASSETS[path];
+ if(!type.includes(expected)||type.includes("text/html"))return new Response(null,{status:404,headers:BASE_HEADERS});
+ return new Response(method==="HEAD"?null:upstream.body,{status:200,headers});
+}
+
 export async function onRequest(context){
  const req=context.request,url=new URL(req.url),secret=context.env.AMADA_PRELAUNCH_PASSWORD_SHA256,configured=typeof secret==="string"&&/^[a-f0-9]{64}$/.test(secret);
+ const research=(req.method==="GET"||req.method==="HEAD")&&RESEARCH_HOSTS.has(url.hostname)?researchPath(url.pathname):null;
+ if(research)return publicResearch(context,url,research);
  let destination=safeReturn(url.pathname+url.search,url.origin);
  if(url.pathname===ACCESS_PATH&&req.method==="POST"){
   if(!configured||Number(req.headers.get("Content-Length"))>4096||!(req.headers.get("Content-Type")||"").startsWith("application/x-www-form-urlencoded"))return lockedPage("/",401,true,req.method);
