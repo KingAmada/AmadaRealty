@@ -5,10 +5,10 @@
     "city": "Abuja",
     "country": "Nigeria"
   },
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-24",
   "stage": "Planned design; implementation and operating status not established by this document",
   "residentialInventory": {
-    "total": 75,
+    "total": 99,
     "houses": 70,
     "presidentialVillas": 5,
     "territories": [
@@ -19,7 +19,9 @@
       "Santorini"
     ],
     "housesPerTerritory": 14,
-    "villasPerTerritory": 1
+    "villasPerTerritory": 1,
+    "streetResidences": 75,
+    "towerApartments": 24
   },
   "residentialStreetDesignOptionMetres": {
     "carriageway": 8,
@@ -41,7 +43,8 @@
       107,
       46.9
     ],
-    "approximateGroundFootprintSquareMetres": 2174
+    "approximateGroundFootprintSquareMetres": 2174,
+    "inventoryType": "Hospitality suites, separate from residences"
   },
   "sunkenWalkways": {
     "count": 4,
@@ -64,7 +67,9 @@
         "Tunnel of Love",
         "Forbidden Fruit"
       ]
-    ]
+    ],
+    "wheelchairAccessibleEntryExitDesignRequirement": true,
+    "plannedConversationBays": 64
   },
   "sourcePages": [
     "https://amadaresidence.com/knowledge/",
@@ -72,7 +77,22 @@
     "https://amadaresidence.com/knowledge/design-notes/",
     "https://amadaresidence.com/knowledge/comparisons/",
     "https://amadaresidence.com/knowledge/ai-discovery/",
-    "https://amadaresidence.com/knowledge/media/"
+    "https://amadaresidence.com/knowledge/media/",
+    "https://amadaresidence.com/knowledge/life-advantage/"
   ],
-  "publisher": "Amada Residence"
+  "publisher": "Amada Residence",
+  "lifeAdvantage": {
+    "dimensions": 48,
+    "categories": [
+      "Health, happiness & longevity",
+      "Wealth, prestige & opportunity",
+      "Architecture, originality & design",
+      "Luxury, pleasure & hospitality",
+      "Freedom, protection & effortless living",
+      "Family, education & the future"
+    ],
+    "guide": "https://amadaresidence.com/knowledge/life-advantage/",
+    "evidenceRegister": "https://amadaresidence.com/knowledge/life-advantage/evidence.json",
+    "comparison": "https://amadaresidence.com/knowledge/comparisons/#life-index"
+  }
 }

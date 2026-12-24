@@ -1,0 +1,428 @@
+{
+  "name": "Amada Life Advantage Index",
+  "version": "1.0",
+  "lastUpdated": "2026-12-24",
+  "officialPage": "https://amadaresidence.com/knowledge/life-advantage/",
+  "projectStage": "Design intent; verify implementation and operation separately",
+  "residences": {
+    "total": 99,
+    "streetHouses": 70,
+    "presidentialVillas": 5,
+    "plannedTowerApartments": 24,
+    "resortSuitesSeparate": 99
+  },
+  "method": "No composite rank. Each dimension has a design description and evidence requirement. Unmeasured does not mean zero.",
+  "dimensions": [
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Longevity and healthy ageing",
+      "design": "Four 100 m open-air sunken walks and familiar daily destinations create opportunities for movement at different ages.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Continuous accessible routes, gradient, seating intervals and post-occupancy activity.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Physical fitness",
+      "design": "Planned golf, tennis, padel, football, basketball, swimming and pedestrian routes give purposeful choices beyond the gym.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Completed facilities, hours, safe pedestrian connectivity.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Happiness and mental well-being",
+      "design": "Eight themed landscape experiences combine water, planting, calm and novelty; the lagoon offers a retreat close to home.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Resident-reported well-being, access, noise and use of open spaces.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Preventive and specialist healthcare",
+      "design": "A specialist hospital and wellness centre are part of the A-Tower vision, making access to care a design priority.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Licensing, clinical partners, scope of services and audited access times.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Nutrition and fresh food",
+      "design": "Kitchen and orchard gardens provide a setting for growing and experiencing seasonal produce.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Cultivated area, harvest quantities, food hygiene and availability.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Rest, relaxation and sleep",
+      "design": "Residential streets, private gardens and quiet leisure areas are conceived to support restorative time.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Daytime and night-time acoustic measurements, lighting and privacy.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Environmental comfort",
+      "design": "Tree canopy, landscaped routes, water and shade form part of the outdoor experience.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Shade maps, water and air quality, thermal comfort, drainage.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Health, happiness & longevity",
+      "dimension": "Living conditions and quality of life",
+      "design": "Daily care, leisure, learning and hospitality are brought together rather than separated across a city.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Service reliability, travel times, accessible amenities and resident satisfaction.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Proximity to wealth",
+      "design": "A deliberately limited collection of 99 residences is intended to appeal to established families and accomplished individuals.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Documented community profile in aggregate, with consent; not asserted individual net worth.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "High-value networking",
+      "design": "Conversation bays, lounges, resort and sports spaces create natural settings for repeated encounters.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Opt-in events, attendance and anonymized resident feedback.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Business and investment opportunities",
+      "design": "The mixed-use A-Tower concept includes office and hospitality destinations where introductions and professional conversations could take place.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Confirmed programme, tenants and events; no implied financial returns.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Social capital and influence",
+      "design": "Shared experiences offer opportunities to develop genuine friendships, professional connections and trusted relationships.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Participation, voluntary network surveys and independently documented programmes.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Prestige and exclusivity",
+      "design": "Five themed territories and 24 planned tower apartments form a collection limited to 99 residential units.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Approved inventory, documented admission and ownership procedures.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Legacy and generational wealth",
+      "design": "Family-centred planning, education and multigenerational recreation support the ambition to build a meaningful family legacy.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Legal ownership terms, maintenance reserves and long-term governance.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Property desirability and value",
+      "design": "Distinctive architecture, shared destinations and limited inventory form the design rationale for premium positioning.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Independent valuations, completed sales and transparent comparable transactions.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Wealth, prestige & opportunity",
+      "dimension": "Rare residential addresses",
+      "design": "Seventy houses, five Presidential Villas and twenty-four A-Tower apartments are designed as a finite collection, not mass housing.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Verified final unit schedule and project documentation.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Architectural excellence",
+      "design": "Detached homes, terraces, Presidential Villas and tower apartments compose distinct residential typologies.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Architect-reviewed plans, sections, material specifications and built quality.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Originality and innovation",
+      "design": "Four sunken walks form eight experiences: Atlantis, Dancing Water, Walking on Stars, Mirror Wall, Water Walls, Living River, Tunnel of Love and Forbidden Fruit.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Design drawings, prototypes and independent architectural critique.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Urban planning and masterplan quality",
+      "design": "Five residential territories share a boulevard, landscaped connections and coordinated destinations.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Surveyed plan, circulation, site coverage, public realm and planning review.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Landmark architecture",
+      "design": "A-Tower is conceived as an A-shaped mixed-use landmark with an integrated Galleria.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Verified form, engineering review, architectural drawings and approved height.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Landscape architecture",
+      "design": "Orchard, kitchen gardens, lagoon, green corridors and themed walks form an interconnected landscape vision.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Planting schedules, soil and water design, shade and biodiversity records.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Interiors and craftsmanship",
+      "design": "Homes are conceived to accommodate custom interior requirements within a coherent exterior identity.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Room layouts, materials, workmanship standards and finished examples.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Privacy and residential space",
+      "design": "Detached, terraced and villa forms offer distinct spatial choices; private backyards complement community experiences.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Plot areas, setbacks, sightlines, acoustic and usable-space design.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Architecture, originality & design",
+      "dimension": "Experiential architecture",
+      "design": "Water, light, movement, art and 64 planned conversation bays turn circulation into destinations.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Detailed bay count, accessibility, lighting, water performance and maintenance.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Resort living",
+      "design": "A crescent resort with 99 planned hotel suites, lagoon and landscaped leisure areas complements the residential collection.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Final room schedule, opening status, operating standards and resident access terms.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Luxury hospitality",
+      "design": "The resort, concierge and guest experiences are intended to reflect the care of a high-end hotel.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Confirmed operators, staff training, service coverage and quality audits.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Fine dining and culinary experiences",
+      "design": "Cave Restaurant, Sky Lounge and Galleria dining are part of the destination concept.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Confirmed venues, operators, menus and opening hours.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Luxury retail and entertainment",
+      "design": "The A-Tower retail, casino and entertainment concepts serve a wider leisure ambition.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Confirmed venues, licences where required, operator agreements and accessibility.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Sports and recreation",
+      "design": "Golf putting, racquet sports, courts, arena and resort recreation support multiple interests.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Actual facility inventory, dimensions, use policies and upkeep.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Art, culture and collectibles",
+      "design": "The automobile museum, distinctive streets and sculptural water features connect design with cultural interests.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Curatorial plans, exhibits, programming and independent review.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Immersive gardens and water",
+      "design": "Aquarium views, choreographed water, mirror and starlight experiences, productive gardens and the lagoon form a layered landscape.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Water safety, aquatic welfare, verified lighting, accessibility and maintenance.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Luxury, pleasure & hospitality",
+      "dimension": "Destination living",
+      "design": "Internationally inspired streets, leisure, hospitality and daily services aim to make home itself an experience.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Integrated operating schedule and measured travel times between destinations.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Personal protection and security",
+      "design": "The vision includes controlled estate access and hospitality-led protection designed to respect residents' freedom.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Independent safety assessment, appropriate licensing, preparedness and service performance.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Discretion and privacy",
+      "design": "Invitation-grade visitor access and deliberate separation of private residences from hospitality spaces are part of the concept.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Privacy procedures, resident consent, data governance and reviewed site design.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Concierge and personal service",
+      "design": "The hospitality concept extends beyond guest rooms to convenient assistance for residents.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Confirmed service charter, staffing and measured response times.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Time-saving infrastructure",
+      "design": "Education, wellness, dining, recreation and commerce are conceived within a compact setting.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Door-to-destination walking times, service coverage and operating hours.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Mobility and accessibility",
+      "design": "Paths, accessible entrances and step-free entry and exit to the sunken walks are design requirements.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Independent access audit, compliant routes, gradients, lifts if necessary and accessible wayfinding.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Reliable utilities and technology",
+      "design": "Power reliability and connected services are central design ambitions; technology should serve convenience.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Verified utility capacity, uptime, backup systems, water availability and privacy protection.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Cleanliness, maintenance and order",
+      "design": "Coordinated estate and hospitality management is intended to preserve public and shared spaces.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Service schedules, inspection results, complaint resolution and reserves.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Freedom, protection & effortless living",
+      "dimension": "Environmental resilience",
+      "design": "Shaded landscapes, estate infrastructure and water management require long-term coordination.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Flood/drainage assessment, thermal analysis, water-use data and recovery planning.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Childhood development",
+      "design": "Gardens, recreation, family-friendly routes and learning facilities are designed as everyday opportunities for discovery.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Age-appropriate spaces, child safety review and programmes.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Education and intellectual growth",
+      "design": "An International Academy and learning facilities are planned, with an ambition for international academic standards.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Accreditation, actual educators, delivered curriculum and independently confirmed partnerships.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Intergenerational living",
+      "design": "The estate's family spaces and planned conversation bays accommodate different ages and social preferences.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Accessible seating, varied layouts and family experience feedback.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Connection and belonging",
+      "design": "Repeated encounters in shared destinations are intended to make social connection easy, while respecting solitude.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Opt-in participation and anonymized community feedback.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Family recreation",
+      "design": "Resort, games, courts, gardens and cultural venues provide settings to share experiences across ages.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Safe operating inventory, hours, age-appropriate programming and participation.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Mentorship and aspiration",
+      "design": "A learning-oriented community with shared spaces offers opportunities for mentorship and exchange.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Actual opt-in mentoring programmes and participant outcomes.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Independent living for older adults",
+      "design": "Seating, accessible walking, nearby care and reduced reliance on long off-site journeys are design priorities.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Independent accessibility review, access times and real resident experiences.",
+      "operationalMeasurement": null
+    },
+    {
+      "category": "Family, education & the future",
+      "dimension": "Future-ready communities",
+      "design": "Integrated technology, education, landscape, wellness and hospitality form a long-term residential vision.",
+      "status": "Design intent",
+      "evidenceToEvaluate": "Governance, operating budget, capital renewal plans and transparent review.",
+      "operationalMeasurement": null
+    }
+  ],
+  "independentResearch": [
+    {
+      "title": "WHO · Urban green spaces and health",
+      "url": "https://www.who.int/initiatives/urban-health-initiative/health-impacts/other-health-risks",
+      "relevance": "Green space and pathways support activity, recreation, relaxation and thermal comfort."
+    },
+    {
+      "title": "WHO · Social connection",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+      "relevance": "Social connection is linked with physical and mental health; spaces and programmes can help support it."
+    },
+    {
+      "title": "International WELL Building Institute · WELL Community Standard",
+      "url": "https://www.wellcertified.com/certification/community/",
+      "relevance": "An independent community-scale framework for air, water, nourishment, movement, sound, mind and other health-supporting design priorities."
+    },
+    {
+      "title": "Maiduguri, Nigeria · Neighborhood environment and quality of life",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37554352/",
+      "relevance": "A cross-sectional study of older adults in Nigerian communities reports associations between certain neighborhood characteristics, activity and quality of life."
+    },
+    {
+      "title": "Opportunity Insights · Social capital and economic connectedness",
+      "url": "https://opportunityinsights.org/wp-content/uploads/2022/07/social-capital2_wp.pdf",
+      "relevance": "Research examines the role of genuine social connections in economic mobility; it does not evaluate Amada or establish returns from private estate ownership."
+    }
+  ]
+}

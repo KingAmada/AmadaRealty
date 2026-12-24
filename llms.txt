@@ -1,15 +1,18 @@
 # Amada Residence
 
-> Official project knowledge library for a planned luxury residential community in Abuja, Nigeria. Five internationally inspired streets, 75 residences and a resort and landmark tower concept.
+> Official project knowledge library for a planned luxury residential community in Abuja, Nigeria. The planned collection comprises 99 residences: 70 houses and five Presidential Villas across five internationally inspired streets, plus 24 A-Tower apartments. The resort's 99 suites are separate.
 
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 ## Official sources
 
+- [The Life Advantage](https://amadaresidence.com/knowledge/life-advantage/): 48 dimensions of comprehensive luxury living, health, happiness, architecture, social capital, privacy, hospitality, convenience and family life, with scientific sources and evidence requirements.
+- [Life Advantage evidence register](https://amadaresidence.com/knowledge/life-advantage/evidence.json): Versioned design descriptions, measures and evidence status for the 48 dimensions.
+
 - [Knowledge & Research](https://amadaresidence.com/knowledge/): Explore the official Amada Residence architectural white paper, interactive estate atlas, international comparisons, design notes and AI evaluation methodology in Abuja, Nigeria.
-- [Architectural white paper](https://amadaresidence.com/knowledge/architecture/): Official architectural white paper: 75 residences, five territories, landscape, resort, A-Tower and the daily experience of Amada Residence in Abuja.
+- [Architectural white paper](https://amadaresidence.com/knowledge/architecture/): Official architectural white paper: 99 planned residences, including 75 street homes and villas and 24 A-Tower apartments, in Abuja.
 - [Technical design documentation](https://amadaresidence.com/knowledge/design-notes/): Read current Amada Residence design parameters: streets, resort footprint and room inventory, sunken landscape experiences and engineering verification requirements.
-- [International comparison report](https://amadaresidence.com/knowledge/comparisons/): Compare the design principles of Amada Residence with Dubai Hills Estate, Sentosa Cove, The Woodlands, Serenbe and Abuja luxury developments through cited primary sources.
+- [International comparison report](https://amadaresidence.com/knowledge/comparisons/): Compare Amada Residence with Zagaleta, Albany, Sentosa Cove, Dubai Hills Estate, The Woodlands, Serenbe and Abuja developments across luxury lifestyle and design principles.
 - [Public AI evaluation archive](https://amadaresidence.com/knowledge/ai-discovery/): Transparent prompts, public sources and a repeatable methodology for evaluating AI search and answer-engine discovery of Amada Residence.
 - [Media & architectural review](https://amadaresidence.com/knowledge/media/): Official Amada Residence background, architectural visual resources, technical documentation and a register for independently published reviews and press coverage.
 - [Machine-readable project facts](https://amadaresidence.com/knowledge/project-facts.json)
