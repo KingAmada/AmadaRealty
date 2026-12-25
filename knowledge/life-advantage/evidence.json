@@ -1,7 +1,7 @@
 {
   "name": "Amada Life Advantage Index",
-  "version": "1.0",
-  "lastUpdated": "2026-12-24",
+  "version": "1.1",
+  "lastUpdated": "2026-12-25",
   "officialPage": "https://amadaresidence.com/knowledge/life-advantage/",
   "projectStage": "Design intent; verify implementation and operation separately",
   "residences": {
@@ -26,7 +26,7 @@
       "dimension": "Physical fitness",
       "design": "Planned golf, tennis, padel, football, basketball, swimming and pedestrian routes give purposeful choices beyond the gym.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Completed facilities, hours, safe pedestrian connectivity.",
+      "evidenceToEvaluate": "Completed padel and other sport facilities, hours, safe pedestrian connectivity.",
       "operationalMeasurement": null
     },
     {
@@ -112,9 +112,9 @@
     {
       "category": "Wealth, prestige & opportunity",
       "dimension": "Prestige and exclusivity",
-      "design": "Five themed territories and 24 planned tower apartments form a collection limited to 99 residential units.",
+      "design": "Five territories and 24 tower apartments form a collection limited to 99 residences. The proposed emerald-and-copper Amada Resident Plate is a numbered resident-only identity, not available to guests or for separate purchase.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Approved inventory, documented admission and ownership procedures.",
+      "evidenceToEvaluate": "Approved inventory, documented admission and ownership procedures, authorised vehicle registration and mobility arrangements.",
       "operationalMeasurement": null
     },
     {
@@ -152,9 +152,9 @@
     {
       "category": "Architecture, originality & design",
       "dimension": "Originality and innovation",
-      "design": "Four sunken walks form eight experiences: Atlantis, Dancing Water, Walking on Stars, Mirror Wall, Water Walls, Living River, Tunnel of Love and Forbidden Fruit.",
+      "design": "Four sunken walks form eight experiences: Atlantis, Dancing Water, Walking on Stars, Mirror Wall, Water Walls, Living River, Tunnel of Love and Forbidden Fruit. Four additional 360-degree Private Chambers explore Swiss Alps, Maldives, Arctic and Atlantis.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Design drawings, prototypes and independent architectural critique.",
+      "evidenceToEvaluate": "Design drawings, prototypes, immersive-room specifications and independent architectural critique.",
       "operationalMeasurement": null
     },
     {
@@ -176,9 +176,9 @@
     {
       "category": "Architecture, originality & design",
       "dimension": "Landscape architecture",
-      "design": "Orchard, kitchen gardens, lagoon, green corridors and themed walks form an interconnected landscape vision.",
+      "design": "Orchard and kitchen gardens, the resort lagoon, twin maze labyrinth gardens, green corridors and themed walks create an interconnected landscape. The Celestial Drive and colour-changing decorative foliage are evening design concepts.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Planting schedules, soil and water design, shade and biodiversity records.",
+      "evidenceToEvaluate": "Planting schedules, soil and water design, shade, safe illumination and biodiversity records.",
       "operationalMeasurement": null
     },
     {
@@ -200,9 +200,9 @@
     {
       "category": "Architecture, originality & design",
       "dimension": "Experiential architecture",
-      "design": "Water, light, movement, art and 64 planned conversation bays turn circulation into destinations.",
+      "design": "Water, light, movement, art, 64 planned recessed conversation bays and the four immersive Underworlds turn circulation and retreat into destinations.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Detailed bay count, accessibility, lighting, water performance and maintenance.",
+      "evidenceToEvaluate": "Detailed bay count, privacy glazing, accessibility, lighting, water performance and maintenance.",
       "operationalMeasurement": null
     },
     {
@@ -216,9 +216,9 @@
     {
       "category": "Luxury, pleasure & hospitality",
       "dimension": "Luxury hospitality",
-      "design": "The resort, concierge and guest experiences are intended to reflect the care of a high-end hotel.",
+      "design": "The 99-suite resort and concierge complement residency. A planned weekly Golden Visa guest draw invites one eligible hotel guest to an escorted estate experience, without granting residency or a resident plate.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Confirmed operators, staff training, service coverage and quality audits.",
+      "evidenceToEvaluate": "Confirmed operators, service standards, transparent guest-programme rules and applicable approvals.",
       "operationalMeasurement": null
     },
     {
@@ -240,7 +240,7 @@
     {
       "category": "Luxury, pleasure & hospitality",
       "dimension": "Sports and recreation",
-      "design": "Golf putting, racquet sports, courts, arena and resort recreation support multiple interests.",
+      "design": "Golf putting, padel, tennis, basketball, football, indoor games, maze gardens and resort recreation support multiple interests.",
       "status": "Design intent",
       "evidenceToEvaluate": "Actual facility inventory, dimensions, use policies and upkeep.",
       "operationalMeasurement": null
@@ -256,7 +256,7 @@
     {
       "category": "Luxury, pleasure & hospitality",
       "dimension": "Immersive gardens and water",
-      "design": "Aquarium views, choreographed water, mirror and starlight experiences, productive gardens and the lagoon form a layered landscape.",
+      "design": "Aquarium views and glazed underwater crossings, choreographed jets, mirrored walls, starlight, cascading water, productive gardens, maze labyrinth and the lagoon form a layered landscape.",
       "status": "Design intent",
       "evidenceToEvaluate": "Water safety, aquatic welfare, verified lighting, accessibility and maintenance.",
       "operationalMeasurement": null
@@ -272,7 +272,7 @@
     {
       "category": "Freedom, protection & effortless living",
       "dimension": "Personal protection and security",
-      "design": "The vision includes controlled estate access and hospitality-led protection designed to respect residents' freedom.",
+      "design": "Amada Personal Guardian is envisioned as an assigned professional detail for each household, coordinated arrival and mobility support beyond the gates through lawful service arrangements.",
       "status": "Design intent",
       "evidenceToEvaluate": "Independent safety assessment, appropriate licensing, preparedness and service performance.",
       "operationalMeasurement": null
@@ -288,9 +288,9 @@
     {
       "category": "Freedom, protection & effortless living",
       "dimension": "Concierge and personal service",
-      "design": "The hospitality concept extends beyond guest rooms to convenient assistance for residents.",
+      "design": "The hospitality concept extends beyond guest rooms to resident concierge, discreet airport arrival and coordinated mobility or roadside assistance where service partners are established.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Confirmed service charter, staffing and measured response times.",
+      "evidenceToEvaluate": "Confirmed service charter, staffing, partner agreements and measured response times.",
       "operationalMeasurement": null
     },
     {
@@ -304,9 +304,9 @@
     {
       "category": "Freedom, protection & effortless living",
       "dimension": "Mobility and accessibility",
-      "design": "Paths, accessible entrances and step-free entry and exit to the sunken walks are design requirements.",
+      "design": "Accessible entries and step-free routes to the sunken walks are design requirements. Panoramic glass lifts and landscaped step-free alternatives are being studied.",
       "status": "Design intent",
-      "evidenceToEvaluate": "Independent access audit, compliant routes, gradients, lifts if necessary and accessible wayfinding.",
+      "evidenceToEvaluate": "Independent access audit, compliant routes, gradients, reviewed lift allocation and accessible wayfinding.",
       "operationalMeasurement": null
     },
     {

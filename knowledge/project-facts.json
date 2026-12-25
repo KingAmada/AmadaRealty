@@ -5,7 +5,7 @@
     "city": "Abuja",
     "country": "Nigeria"
   },
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "stage": "Planned design; implementation and operating status not established by this document",
   "residentialInventory": {
     "total": 99,
@@ -69,7 +69,14 @@
       ]
     ],
     "wheelchairAccessibleEntryExitDesignRequirement": true,
-    "plannedConversationBays": 64
+    "plannedConversationBays": 64,
+    "baysPerExperience": 8,
+    "atlantisDesign": {
+      "crossingWidthMetres": 0.3,
+      "nominalSpacingMetres": 3,
+      "sideAquaria": "recessed in walls",
+      "conversationBaySideViews": "aquarium glazing"
+    }
   },
   "sourcePages": [
     "https://amadaresidence.com/knowledge/",
@@ -97,9 +104,50 @@
     "comparison": "https://amadaresidence.com/knowledge/comparisons/#life-index",
     "lifeStories": {
       "url": "https://amadaresidence.com/knowledge/life-stories/",
-      "questionCount": 40,
-      "chapters": 8,
+      "questionCount": 48,
+      "chapters": 9,
       "description": "Imagined scenes based on the planned design; not resident testimonials."
+    }
+  },
+  "signatureAmenities": {
+    "status": "Planned / design development",
+    "mazeLabyrinth": {
+      "gardens": 2,
+      "setting": "Resort-side"
+    },
+    "padel": true,
+    "privateChambers": {
+      "type": "360-degree immersive underground lounges",
+      "worlds": [
+        "Swiss Alps",
+        "Maldives",
+        "Arctic",
+        "Atlantis"
+      ]
+    },
+    "celestialDrive": "Star-like driveway illumination concept",
+    "productiveGardens": [
+      "Kitchen Garden",
+      "Orchard Garden"
+    ],
+    "decorativeFoliage": "Colour-changing illuminated canopy concept",
+    "stepFreeSunkenWalks": "Accessible routes and panoramic glass lifts under design review"
+  },
+  "residencyPrivileges": {
+    "status": "Programme design; approvals and operational arrangements to be established",
+    "residentPlate": {
+      "residentOnly": true,
+      "guestsReceivePlate": false,
+      "separatelyPurchasable": false,
+      "identity": "Emerald-green and copper proposed numbered credential",
+      "officialRoadRegistration": "Requires relevant public authority approval"
+    },
+    "personalGuardian": "Assigned professional protective detail and coordinated arrival / mobility support concept",
+    "goldenVisa": {
+      "weeklyEligibleHotelGuestsSelected": 1,
+      "access": "Escorted estate visit through weekly guest draw concept",
+      "grantsResidency": false,
+      "guestPlate": false
     }
   }
 }
